@@ -5,6 +5,7 @@ ca.pem
 *.pem
 drizzle/meta/
 PROJECT_DEMONSTRATION.md
+Mentora-Platform.postman_collection.json
 
 # Frontend
 frontend/node_modules/
