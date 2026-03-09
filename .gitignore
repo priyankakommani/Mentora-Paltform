@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+ca.pem
+*.pem
+drizzle/meta/
+PROJECT_DEMONSTRATION.md
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env

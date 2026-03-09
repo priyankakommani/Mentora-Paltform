@@ -1,0 +1,913 @@
+{
+  "info": {
+    "_postman_id": "95c95087-8db9-4a8f-a055-466dd5885a42",
+    "name": "Mentora-Platform",
+    "description": "Complete API collection for the Mentora mentorship platform backend.\n\n**Base URL variable:** `baseUrl` = `http://localhost:3000`\n\n**Auth flow:**\n1. Run \"Create a Parent\" or \"Create a Mentor\" to register\n2. Run \"Parent Login\" or \"Mentor Login\" — the test script auto-saves the token to `{{access_token}}`\n3. All protected requests use `{{access_token}}` as Bearer token",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40293790"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      },
+      "response": [
+        {
+          "name": "Health Check",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"env\": \"development\",\n    \"timestamp\": \"2026-03-08T05:43:04.367Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup — Create a Parent",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"parent@test.com\",\n    \"password\": \"Secret123\",\n    \"name\": \"Jane Doe\",\n    \"role\": \"PARENT\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"parent@test.com\",\n    \"password\": \"Secret123\",\n    \"name\": \"Jane Doe\",\n    \"role\": \"PARENT\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": 1,\n            \"email\": \"parent@test.com\",\n            \"name\": \"Jane Doe\",\n            \"role\": \"PARENT\",\n            \"createdAt\": \"2026-03-08T06:07:12.417Z\"\n        },\n        \"token\": \"<jwt>\"\n    }\n}"
+            },
+            {
+              "name": "409 Email already registered",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"parent@test.com\",\n    \"password\": \"Secret123\",\n    \"name\": \"Jane Doe\",\n    \"role\": \"PARENT\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Email already registered\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Signup — Create a Mentor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"mentor@test.com\",\n    \"password\": \"Secret123\",\n    \"name\": \"Dr. Smith\",\n    \"role\": \"MENTOR\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"mentor@test.com\",\n    \"password\": \"Secret123\",\n    \"name\": \"Dr. Smith\",\n    \"role\": \"MENTOR\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": 2,\n            \"email\": \"mentor@test.com\",\n            \"name\": \"Dr. Smith\",\n            \"role\": \"MENTOR\",\n            \"createdAt\": \"2026-03-08T06:09:29.094Z\"\n        },\n        \"token\": \"<jwt>\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login — Parent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = JSON.parse(pm.response.text());",
+                  "pm.environment.set(\"access_token\", data.data?.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"parent@test.com\",\n    \"password\": \"Secret123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"parent@test.com\",\n    \"password\": \"Secret123\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": 1,\n            \"email\": \"parent@test.com\",\n            \"name\": \"Jane Doe\",\n            \"role\": \"PARENT\",\n            \"createdAt\": \"2026-03-08T06:07:12.417Z\",\n            \"updatedAt\": \"2026-03-08T06:07:12.417Z\"\n        },\n        \"token\": \"<jwt>\"\n    }\n}"
+            },
+            {
+              "name": "401 Invalid credentials",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"parent@test.com\",\n    \"password\": \"wrongpassword\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Invalid email or password\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login — Mentor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = JSON.parse(pm.response.text());",
+                  "pm.environment.set(\"access_token\", data.data?.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"mentor@test.com\",\n    \"password\": \"Secret123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"mentor@test.com\",\n    \"password\": \"Secret123\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": 2,\n            \"email\": \"mentor@test.com\",\n            \"name\": \"Dr. Smith\",\n            \"role\": \"MENTOR\",\n            \"createdAt\": \"2026-03-08T06:09:29.094Z\",\n            \"updatedAt\": \"2026-03-08T06:09:29.094Z\"\n        },\n        \"token\": \"<jwt>\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"email\": \"parent@test.com\",\n        \"name\": \"Jane Doe\",\n        \"role\": \"PARENT\",\n        \"createdAt\": \"2026-03-08T06:07:12.417Z\",\n        \"updatedAt\": \"2026-03-08T06:07:12.417Z\"\n    }\n}"
+            },
+            {
+              "name": "401 Missing token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Missing or invalid Authorization header\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Students  (PARENT only)",
+      "item": [
+        {
+          "name": "POST /students — Create student",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Alex Doe\",\n    \"email\": \"alex@test.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Alex Doe\",\n    \"email\": \"alex@test.com\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"name\": \"Alex Doe\",\n        \"email\": \"alex@test.com\",\n        \"parentId\": 1,\n        \"createdAt\": \"2026-03-08T06:31:30.563Z\",\n        \"updatedAt\": \"2026-03-08T06:31:30.563Z\"\n    }\n}"
+            },
+            {
+              "name": "400 Validation error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"A\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Validation error\",\n    \"details\": {\n        \"name\": [\"Name must be at least 2 characters\"]\n    }\n}"
+            },
+            {
+              "name": "403 MENTOR trying to create student",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Alex Doe\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Access denied. Required role: PARENT\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /students — List parent's students",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"Alex Doe\",\n            \"email\": \"alex@test.com\",\n            \"parentId\": 1,\n            \"createdAt\": \"2026-03-08T06:31:30.563Z\",\n            \"updatedAt\": \"2026-03-08T06:31:30.563Z\",\n            \"bookings\": []\n        }\n    ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lessons  (auth required)",
+      "item": [
+        {
+          "name": "POST /lessons — Create lesson (MENTOR only)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Intro to Algebra\",\n    \"description\": \"Foundations of algebraic thinking and equations\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/lessons", "host": ["{{baseUrl}}"], "path": ["lessons"] }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"Intro to Algebra\",\n    \"description\": \"Foundations of algebraic thinking and equations\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/lessons", "host": ["{{baseUrl}}"], "path": ["lessons"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"title\": \"Intro to Algebra\",\n        \"description\": \"Foundations of algebraic thinking and equations\",\n        \"mentorId\": 2,\n        \"createdAt\": \"2026-03-08T06:51:58.015Z\",\n        \"updatedAt\": \"2026-03-08T06:51:58.015Z\"\n    }\n}"
+            },
+            {
+              "name": "403 PARENT trying to create lesson",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"Intro to Algebra\",\n    \"description\": \"Foundations of algebraic thinking and equations\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/lessons", "host": ["{{baseUrl}}"], "path": ["lessons"] }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Access denied. Required role: MENTOR\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /lessons — List all lessons",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/lessons", "host": ["{{baseUrl}}"], "path": ["lessons"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/lessons", "host": ["{{baseUrl}}"], "path": ["lessons"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Intro to Algebra\",\n            \"description\": \"Foundations of algebraic thinking and equations\",\n            \"mentorId\": 2,\n            \"createdAt\": \"2026-03-08T06:51:58.015Z\",\n            \"updatedAt\": \"2026-03-08T06:51:58.015Z\",\n            \"mentor\": {\n                \"id\": 2,\n                \"email\": \"mentor@test.com\",\n                \"name\": \"Dr. Smith\",\n                \"role\": \"MENTOR\",\n                \"createdAt\": \"2026-03-08T06:09:29.094Z\",\n                \"updatedAt\": \"2026-03-08T06:09:29.094Z\"\n            }\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /lessons/:id — Get lesson by ID",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/lessons/1", "host": ["{{baseUrl}}"], "path": ["lessons", "1"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/lessons/1", "host": ["{{baseUrl}}"], "path": ["lessons", "1"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"title\": \"Intro to Algebra\",\n        \"description\": \"Foundations of algebraic thinking and equations\",\n        \"mentorId\": 2,\n        \"createdAt\": \"2026-03-08T06:51:58.015Z\",\n        \"updatedAt\": \"2026-03-08T06:51:58.015Z\",\n        \"mentor\": {\n            \"id\": 2,\n            \"email\": \"mentor@test.com\",\n            \"name\": \"Dr. Smith\",\n            \"role\": \"MENTOR\",\n            \"createdAt\": \"2026-03-08T06:09:29.094Z\",\n            \"updatedAt\": \"2026-03-08T06:09:29.094Z\"\n        },\n        \"sessions\": [],\n        \"bookings\": []\n    }\n}"
+            },
+            {
+              "name": "404 Not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/lessons/999", "host": ["{{baseUrl}}"], "path": ["lessons", "999"] }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Lesson not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /lessons/:id/sessions — Sessions for a lesson",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/lessons/1/sessions", "host": ["{{baseUrl}}"], "path": ["lessons", "1", "sessions"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/lessons/1/sessions", "host": ["{{baseUrl}}"], "path": ["lessons", "1", "sessions"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"lessonId\": 1,\n            \"date\": \"2026-03-10T10:00:00.000Z\",\n            \"topic\": \"Variables and Expressions\",\n            \"summary\": \"• Variables represent unknown values and serve as placeholders in expressions\\n• Students practiced writing and evaluating expressions with one and two variables\\n• Real-world examples (area, perimeter) demonstrated practical applications\\n• Session concluded with simplifying multi-term expressions by combining like terms\",\n            \"createdAt\": \"2026-03-08T07:10:00.000Z\",\n            \"updatedAt\": \"2026-03-08T07:10:00.000Z\",\n            \"attendees\": [\n                {\n                    \"id\": 1,\n                    \"sessionId\": 1,\n                    \"studentId\": 1,\n                    \"joinedAt\": \"2026-03-08T07:15:00.000Z\",\n                    \"student\": { \"id\": 1, \"name\": \"Alex Doe\", \"email\": \"alex@test.com\" }\n                }\n            ]\n        }\n    ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bookings  (PARENT only)",
+      "item": [
+        {
+          "name": "POST /bookings — Book student into lesson",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"studentId\": 1,\n    \"lessonId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"studentId\": 1,\n    \"lessonId\": 1\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"studentId\": 1,\n        \"lessonId\": 1,\n        \"createdAt\": \"2026-03-08T07:00:00.000Z\",\n        \"student\": {\n            \"id\": 1,\n            \"name\": \"Alex Doe\",\n            \"email\": \"alex@test.com\",\n            \"parentId\": 1\n        },\n        \"lesson\": {\n            \"id\": 1,\n            \"title\": \"Intro to Algebra\",\n            \"description\": \"Foundations of algebraic thinking and equations\",\n            \"mentorId\": 2\n        }\n    }\n}"
+            },
+            {
+              "name": "400 Duplicate booking",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"studentId\": 1,\n    \"lessonId\": 1\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Student is already booked for this lesson\"\n}"
+            },
+            {
+              "name": "400 Student not owned by parent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"studentId\": 99,\n    \"lessonId\": 1\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Student not found or does not belong to you\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /bookings — List parent's bookings",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"Alex Doe\",\n            \"email\": \"alex@test.com\",\n            \"parentId\": 1,\n            \"bookings\": [\n                {\n                    \"id\": 1,\n                    \"studentId\": 1,\n                    \"lessonId\": 1,\n                    \"createdAt\": \"2026-03-08T07:00:00.000Z\",\n                    \"lesson\": {\n                        \"id\": 1,\n                        \"title\": \"Intro to Algebra\",\n                        \"description\": \"Foundations of algebraic thinking and equations\",\n                        \"mentorId\": 2\n                    }\n                }\n            ]\n        }\n    ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sessions  (auth required)",
+      "item": [
+        {
+          "name": "POST /sessions — Log a session (MENTOR only, topic is a short title)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"lessonId\": 1,\n    \"date\": \"2026-03-10T10:00:00.000Z\",\n    \"topic\": \"Variables and Expressions\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/sessions", "host": ["{{baseUrl}}"], "path": ["sessions"] }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"lessonId\": 1,\n    \"date\": \"2026-03-10T10:00:00.000Z\",\n    \"topic\": \"Variables and Expressions\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/sessions", "host": ["{{baseUrl}}"], "path": ["sessions"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"lessonId\": 1,\n        \"date\": \"2026-03-10T10:00:00.000Z\",\n        \"topic\": \"Variables and Expressions\",\n        \"summary\": null,\n        \"createdAt\": \"2026-03-08T07:10:00.000Z\",\n        \"updatedAt\": \"2026-03-08T07:10:00.000Z\"\n    }\n}"
+            },
+            {
+              "name": "400 Lesson not owned by mentor",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"lessonId\": 99,\n    \"date\": \"2026-03-10T10:00:00.000Z\",\n    \"topic\": \"Variables and Expressions\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/sessions", "host": ["{{baseUrl}}"], "path": ["sessions"] }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Lesson not found or you are not the mentor\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /sessions — List sessions (role-aware)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/sessions", "host": ["{{baseUrl}}"], "path": ["sessions"] }
+          },
+          "response": [
+            {
+              "name": "200 OK — Mentor sees own lesson sessions",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/sessions", "host": ["{{baseUrl}}"], "path": ["sessions"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"lessonId\": 1,\n            \"date\": \"2026-03-10T10:00:00.000Z\",\n            \"topic\": \"Variables and Expressions\",\n            \"summary\": \"• Variables represent unknown values and serve as placeholders in expressions\\n• Students practiced writing and evaluating expressions with one and two variables\\n• Real-world examples (area, perimeter) demonstrated practical applications\\n• Session concluded with simplifying multi-term expressions by combining like terms\",\n            \"lesson\": { \"id\": 1, \"title\": \"Intro to Algebra\" },\n            \"attendees\": [\n                {\n                    \"id\": 1,\n                    \"sessionId\": 1,\n                    \"studentId\": 1,\n                    \"joinedAt\": \"2026-03-08T07:15:00.000Z\",\n                    \"student\": { \"id\": 1, \"name\": \"Alex Doe\", \"email\": \"alex@test.com\" }\n                }\n            ]\n        }\n    ]\n}"
+            },
+            {
+              "name": "200 OK — Parent sees sessions for booked lessons",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/sessions", "host": ["{{baseUrl}}"], "path": ["sessions"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"lessonId\": 1,\n            \"date\": \"2026-03-10T10:00:00.000Z\",\n            \"topic\": \"Variables and Expressions\",\n            \"summary\": \"• Variables represent unknown values and serve as placeholders in expressions\\n• Students practiced writing and evaluating expressions with one and two variables\\n• Real-world examples (area, perimeter) demonstrated practical applications\\n• Session concluded with simplifying multi-term expressions by combining like terms\",\n            \"lesson\": {\n                \"id\": 1,\n                \"title\": \"Intro to Algebra\",\n                \"mentor\": { \"id\": 2, \"name\": \"Dr. Smith\" }\n            },\n            \"attendees\": [\n                {\n                    \"id\": 1,\n                    \"sessionId\": 1,\n                    \"studentId\": 1,\n                    \"joinedAt\": \"2026-03-08T07:15:00.000Z\",\n                    \"student\": { \"id\": 1, \"name\": \"Alex Doe\", \"email\": \"alex@test.com\" }\n                }\n            ]\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /sessions/:id/attendees — Enroll student (PARENT only)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"studentId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/sessions/1/attendees", "host": ["{{baseUrl}}"], "path": ["sessions", "1", "attendees"] }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"studentId\": 1\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/sessions/1/attendees", "host": ["{{baseUrl}}"], "path": ["sessions", "1", "attendees"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"sessionId\": 1,\n        \"studentId\": 1,\n        \"joinedAt\": \"2026-03-08T07:15:00.000Z\"\n    }\n}"
+            },
+            {
+              "name": "400 Student not booked for lesson",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"studentId\": 1\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/sessions/1/attendees", "host": ["{{baseUrl}}"], "path": ["sessions", "1", "attendees"] }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Student is not booked for this lesson\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LLM Summarization  (auth + rate limited)",
+      "item": [
+        {
+          "name": "POST /llm/summarize — Summarize raw text",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"text\": \"Today's algebra session covered the fundamentals of variables and expressions. Students learned how to identify variables, constants, and coefficients in algebraic expressions. We practiced simplifying expressions by combining like terms and explored the distributive property with worked examples. The session concluded with students solving basic linear equations independently.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/llm/summarize", "host": ["{{baseUrl}}"], "path": ["llm", "summarize"] }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Today's algebra session covered the fundamentals of variables and expressions. Students learned how to identify variables, constants, and coefficients in algebraic expressions. We practiced simplifying expressions by combining like terms and explored the distributive property with worked examples. The session concluded with students solving basic linear equations independently.\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/llm/summarize", "host": ["{{baseUrl}}"], "path": ["llm", "summarize"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"summary\": \"• Covered fundamentals of variables and expressions in algebra\\n• Students identified variables, constants, and coefficients\\n• Practiced simplifying expressions by combining like terms\\n• Explored the distributive property with worked examples\\n• Session concluded with independent practice on basic linear equations\",\n        \"model\": \"gemini-2.0-flash-lite\"\n    }\n}"
+            },
+            {
+              "name": "400 Text too short",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Too short\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/llm/summarize", "host": ["{{baseUrl}}"], "path": ["llm", "summarize"] }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"text is too short. Minimum 50 characters required.\"\n}"
+            },
+            {
+              "name": "429 Rate limit exceeded",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"...\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/llm/summarize", "host": ["{{baseUrl}}"], "path": ["llm", "summarize"] }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Too many requests. Please wait before trying again.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /llm/summarize/:sessionId — Summarize a session",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"text\": \"Today we covered how variables represent unknown values in algebra. Students practiced writing expressions using one and two variables, substituting values to evaluate them. We used real-world examples such as calculating area and perimeter. The class concluded with an exercise where students simplified multi-term expressions by combining like terms.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/llm/summarize/1", "host": ["{{baseUrl}}"], "path": ["llm", "summarize", "1"] }
+          },
+          "response": [
+            {
+              "name": "200 OK — summary saved to session",
+              "originalRequest": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Today we covered how variables represent unknown values in algebra. Students practiced writing expressions using one and two variables, substituting values to evaluate them. We used real-world examples such as calculating area and perimeter. The class concluded with an exercise where students simplified multi-term expressions by combining like terms.\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": { "raw": "{{baseUrl}}/llm/summarize/1", "host": ["{{baseUrl}}"], "path": ["llm", "summarize", "1"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"sessionId\": 1,\n        \"topic\": \"Variables and Expressions\",\n        \"summary\": \"• Variables represent unknown values and serve as placeholders in algebraic expressions\\n• Students practiced writing and evaluating expressions with one and two variables\\n• Real-world examples (area, perimeter) were used to demonstrate practical applications\\n• The session concluded with students simplifying multi-term expressions by combining like terms\"\n    }\n}"
+            },
+            {
+              "name": "404 Session not found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": { "raw": "{{baseUrl}}/llm/summarize/999", "host": ["{{baseUrl}}"], "path": ["llm", "summarize", "999"] }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"error\": \"Session not found\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
